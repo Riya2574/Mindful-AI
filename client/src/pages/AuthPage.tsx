@@ -3,20 +3,64 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Label } from "@/components/ui/label";
-import { ArrowLeft, Mail, Lock, User, Github, ArrowRight } from "lucide-react";
+import { ArrowLeft, Mail, Lock, User, ArrowRight } from "lucide-react";
 import { Link, useLocation } from "wouter";
+import { useAuth } from "@/lib/auth";
+import { useState } from "react";
+import { useToast } from "@/hooks/use-toast";
 
 export default function AuthPage() {
   const [, setLocation] = useLocation();
+  const { login, register, user } = useAuth();
+  const { toast } = useToast();
+  const [loading, setLoading] = useState(false);
 
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault();
+  const [loginData, setLoginData] = useState({ username: "", password: "" });
+  const [signupData, setSignupData] = useState({ username: "", email: "", password: "" });
+
+  if (user) {
     setLocation("/dashboard");
+    return null;
+  }
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    try {
+      await login(loginData.username, loginData.password);
+      toast({ title: "Welcome back!", description: "You've successfully logged in." });
+      setLocation("/dashboard");
+    } catch (error: any) {
+      toast({ 
+        title: "Login failed", 
+        description: error.message || "Invalid credentials",
+        variant: "destructive" 
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleSignup = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    try {
+      await register(signupData.username, signupData.password, signupData.email);
+      toast({ title: "Account created!", description: "Welcome to MindfulAI" });
+      setLocation("/dashboard");
+    } catch (error: any) {
+      toast({ 
+        title: "Registration failed", 
+        description: error.message || "Could not create account",
+        variant: "destructive" 
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-secondary/20 p-4 relative overflow-hidden">
-      {/* Background Orbs */}
       <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-primary/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -39,82 +83,111 @@ export default function AuthPage() {
           </TabsList>
           
           <TabsContent value="login">
-            <Card className="border-none shadow-xl bg-white/70 dark:bg-black/50 backdrop-blur-md">
-              <CardHeader>
-                <CardTitle>Login</CardTitle>
-                <CardDescription>Enter your credentials to access your account.</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="email">Email</Label>
-                  <div className="relative">
-                    <Mail className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
-                    <Input id="email" type="email" placeholder="hello@example.com" className="pl-10" />
+            <form onSubmit={handleLogin}>
+              <Card className="border-none shadow-xl bg-white/70 dark:bg-black/50 backdrop-blur-md">
+                <CardHeader>
+                  <CardTitle>Login</CardTitle>
+                  <CardDescription>Enter your credentials to access your account.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="login-username">Username</Label>
+                    <div className="relative">
+                      <User className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
+                      <Input 
+                        id="login-username" 
+                        placeholder="your_username" 
+                        className="pl-10"
+                        value={loginData.username}
+                        onChange={(e) => setLoginData({ ...loginData, username: e.target.value })}
+                        required
+                      />
+                    </div>
                   </div>
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="password">Password</Label>
-                  <div className="relative">
-                    <Lock className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
-                    <Input id="password" type="password" placeholder="••••••••" className="pl-10" />
+                  <div className="space-y-2">
+                    <Label htmlFor="login-password">Password</Label>
+                    <div className="relative">
+                      <Lock className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
+                      <Input 
+                        id="login-password" 
+                        type="password" 
+                        placeholder="••••••••" 
+                        className="pl-10"
+                        value={loginData.password}
+                        onChange={(e) => setLoginData({ ...loginData, password: e.target.value })}
+                        required
+                      />
+                    </div>
                   </div>
-                </div>
-              </CardContent>
-              <CardFooter className="flex flex-col gap-4">
-                <Button className="w-full" onClick={handleLogin}>
-                  Sign In
-                </Button>
-                <div className="relative w-full">
-                  <div className="absolute inset-0 flex items-center">
-                    <span className="w-full border-t border-border" />
-                  </div>
-                  <div className="relative flex justify-center text-xs uppercase">
-                    <span className="bg-background px-2 text-muted-foreground">Or continue with</span>
-                  </div>
-                </div>
-                <div className="grid grid-cols-2 gap-4 w-full">
-                  <Button variant="outline" className="w-full">Google</Button>
-                  <Button variant="outline" className="w-full">Apple</Button>
-                </div>
-              </CardFooter>
-            </Card>
+                </CardContent>
+                <CardFooter>
+                  <Button className="w-full" type="submit" disabled={loading}>
+                    {loading ? "Signing in..." : "Sign In"}
+                  </Button>
+                </CardFooter>
+              </Card>
+            </form>
           </TabsContent>
 
           <TabsContent value="signup">
-            <Card className="border-none shadow-xl bg-white/70 dark:bg-black/50 backdrop-blur-md">
-              <CardHeader>
-                <CardTitle>Create Account</CardTitle>
-                <CardDescription>Start your journey to better mental health today.</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="name">Full Name</Label>
-                  <div className="relative">
-                    <User className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
-                    <Input id="name" placeholder="John Doe" className="pl-10" />
+            <form onSubmit={handleSignup}>
+              <Card className="border-none shadow-xl bg-white/70 dark:bg-black/50 backdrop-blur-md">
+                <CardHeader>
+                  <CardTitle>Create Account</CardTitle>
+                  <CardDescription>Start your journey to better mental health today.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="signup-username">Username</Label>
+                    <div className="relative">
+                      <User className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
+                      <Input 
+                        id="signup-username" 
+                        placeholder="your_username" 
+                        className="pl-10"
+                        value={signupData.username}
+                        onChange={(e) => setSignupData({ ...signupData, username: e.target.value })}
+                        required
+                      />
+                    </div>
                   </div>
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="signup-email">Email</Label>
-                  <div className="relative">
-                    <Mail className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
-                    <Input id="signup-email" type="email" placeholder="hello@example.com" className="pl-10" />
+                  <div className="space-y-2">
+                    <Label htmlFor="signup-email">Email (Optional)</Label>
+                    <div className="relative">
+                      <Mail className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
+                      <Input 
+                        id="signup-email" 
+                        type="email" 
+                        placeholder="hello@example.com" 
+                        className="pl-10"
+                        value={signupData.email}
+                        onChange={(e) => setSignupData({ ...signupData, email: e.target.value })}
+                      />
+                    </div>
                   </div>
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="signup-password">Password</Label>
-                  <div className="relative">
-                    <Lock className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
-                    <Input id="signup-password" type="password" placeholder="Create a password" className="pl-10" />
+                  <div className="space-y-2">
+                    <Label htmlFor="signup-password">Password</Label>
+                    <div className="relative">
+                      <Lock className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
+                      <Input 
+                        id="signup-password" 
+                        type="password" 
+                        placeholder="Create a password" 
+                        className="pl-10"
+                        value={signupData.password}
+                        onChange={(e) => setSignupData({ ...signupData, password: e.target.value })}
+                        required
+                      />
+                    </div>
                   </div>
-                </div>
-              </CardContent>
-              <CardFooter>
-                <Button className="w-full" onClick={handleLogin}>
-                  Create Account <ArrowRight className="w-4 h-4 ml-2" />
-                </Button>
-              </CardFooter>
-            </Card>
+                </CardContent>
+                <CardFooter>
+                  <Button className="w-full" type="submit" disabled={loading}>
+                    {loading ? "Creating..." : "Create Account"} <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </CardFooter>
+              </Card>
+            </form>
           </TabsContent>
         </Tabs>
       </div>
