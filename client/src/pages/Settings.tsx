@@ -11,7 +11,7 @@ export default function Settings() {
       <div className="max-w-2xl mx-auto space-y-8">
         <div>
           <h1 className="text-3xl font-bold mb-2">Settings</h1>
-          <p className="text-muted-foreground">Manage your preferences and account settings</p>
+          <p className="text-muted-foreground text-base">Customize your MindfulAI experience. Manage notifications, privacy settings, appearance preferences, and account options to make the app work best for you.</p>
         </div>
 
         <Card className="border-none shadow-md">

@@ -134,7 +134,7 @@ export default function YogaPage() {
       <div className="max-w-5xl mx-auto space-y-8">
         <div>
           <h1 className="text-3xl font-bold mb-2">Yoga for Mental Health</h1>
-          <p className="text-muted-foreground">Guided routines to improve your physical and mental well-being</p>
+          <p className="text-muted-foreground text-base">Strengthen your body and calm your mind with guided yoga routines. From energizing morning sessions to relaxing evening flows, find the perfect routine for your needs.</p>
         </div>
 
         <div className="grid md:grid-cols-2 gap-6">

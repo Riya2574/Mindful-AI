@@ -21,8 +21,8 @@ export default function Dashboard() {
         {/* Welcome Section */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div>
-            <h2 className="text-3xl font-heading font-bold text-foreground">Good Afternoon, User</h2>
-            <p className="text-muted-foreground">Here's your daily wellness overview.</p>
+            <h2 className="text-3xl font-heading font-bold text-foreground">Welcome to Your Dashboard</h2>
+            <p className="text-muted-foreground text-base">Your personal mental health companion. Track your mood, chat with your AI therapist, practice yoga, and explore wellness games—all in one place.</p>
           </div>
           <Button className="rounded-full shadow-md shadow-primary/20">
              Start Daily Check-in

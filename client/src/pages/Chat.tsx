@@ -74,7 +74,11 @@ export default function ChatPage() {
 
   return (
     <DashboardLayout>
-      <div className="h-[calc(100vh-8rem)] flex flex-col bg-card rounded-2xl shadow-sm border border-border overflow-hidden">
+      <div className="max-w-4xl mx-auto mb-6">
+        <h1 className="text-3xl font-bold mb-2">AI Therapy Chat</h1>
+        <p className="text-muted-foreground text-base">Chat with your AI therapist powered by Google Gemini. Get CBT-based guidance, emotional support, and personalized advice available 24/7. Your conversations are private and secure.</p>
+      </div>
+      <div className="h-[calc(100vh-20rem)] flex flex-col bg-card rounded-2xl shadow-sm border border-border overflow-hidden">
         <div className="p-4 border-b border-border bg-secondary/30 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">

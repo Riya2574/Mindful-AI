@@ -75,7 +75,7 @@ export default function AuthPage() {
 
         <div className="text-center mb-8">
           <h1 className="text-3xl font-heading font-bold text-foreground mb-2">Welcome to MindfulAI</h1>
-          <p className="text-muted-foreground">Your personal companion for mental wellness.</p>
+          <p className="text-muted-foreground text-base">Your 24/7 AI-powered mental health companion. Access therapy chat, mood tracking, yoga, and wellness games—all designed to help you feel better, every day.</p>
         </div>
 
         <Tabs defaultValue="login" className="w-full">

@@ -93,7 +93,7 @@ export default function GamesPage() {
       <div className="max-w-5xl mx-auto space-y-8">
         <div>
           <h1 className="text-3xl font-bold mb-2">Mental Wellness Games</h1>
-          <p className="text-muted-foreground">Fun activities to improve your mental health and reduce stress</p>
+          <p className="text-muted-foreground text-base">Take a break with fun, science-backed games designed to boost your mood, reduce anxiety, and improve mental clarity. Each game takes just 3-10 minutes.</p>
         </div>
 
         <div className="grid md:grid-cols-2 gap-6">

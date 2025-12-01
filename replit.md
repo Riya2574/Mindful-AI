@@ -190,6 +190,7 @@ MindfulAI is a modern, full-stack mental health support application featuring AI
 ## User Preferences & Design Decisions
 
 - **Navigation Pattern**: Click handlers instead of nested Link components to avoid React errors
+- **Subtitles on All Pages**: Every page has clear, helpful subtitle explaining its purpose and benefits
 - **Color Scheme**: Calming sage & lavender palette chosen for mental health context (non-clinical, welcoming feel)
 - **Glassmorphism**: Used for modern aesthetic while maintaining accessibility
 - **Data Persistence**: All user data stored in PostgreSQL, not local storage

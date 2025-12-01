@@ -99,6 +99,10 @@ export default function MoodPage() {
 
   return (
     <DashboardLayout>
+      <div className="max-w-6xl mx-auto mb-8">
+        <h1 className="text-3xl font-bold mb-2">Mood Tracker</h1>
+        <p className="text-muted-foreground text-base">Track your daily emotions and discover patterns over time. Log your mood level, what's affecting you, and personal notes. Our analytics help you understand your emotional cycles and find what helps you feel better.</p>
+      </div>
       <div className="grid lg:grid-cols-3 gap-8">
         <div className="lg:col-span-1 space-y-6">
            <Card className="border-none shadow-md">
