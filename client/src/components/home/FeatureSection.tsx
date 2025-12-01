@@ -2,6 +2,8 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { MessageCircleHeart, Activity, ShieldAlert, Sparkles, Brain, Clock, Users, BarChart3 } from "lucide-react";
 import moodImage from "@assets/generated_images/abstract_visualization_of_mood_and_emotions.png";
 import chatImage from "@assets/generated_images/concept_art_for_ai_chat_support.png";
+import crisisImage from "@assets/generated_images/crisis_prevention_and_safety_support.png";
+import planImage from "@assets/generated_images/personalized_mental_wellness_plans.png";
 
 export function FeatureSection() {
   const features = [
@@ -23,14 +25,14 @@ export function FeatureSection() {
       icon: <ShieldAlert className="w-6 h-6 text-orange-500" />,
       title: "Crisis Prevention",
       description: "Intelligent algorithms that can detect early warning signs and connect you to emergency support if needed.",
-      image: null, // We'll use a pattern or icon layout
+      image: crisisImage,
       bg: "bg-orange-50 dark:bg-orange-950/30"
     },
     {
       icon: <Sparkles className="w-6 h-6 text-teal-500" />,
       title: "Personalized Plans",
       description: "Get tailored suggestions for meditation, journaling, and exercises based on your unique history.",
-      image: null,
+      image: planImage,
       bg: "bg-teal-50 dark:bg-teal-950/30"
     }
   ];
