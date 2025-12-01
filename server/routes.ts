@@ -8,7 +8,10 @@ import bcrypt from "bcryptjs";
 import { insertUserSchema, insertMoodEntrySchema, insertChatMessageSchema } from "@shared/schema";
 import { generateChatResponse } from "./gemini";
 
-const sessionSecret = process.env.SESSION_SECRET || "mindful-ai-secret-change-in-production";
+const sessionSecret = process.env.SESSION_SECRET;
+if (!sessionSecret) {
+  throw new Error("SESSION_SECRET environment variable is required. Set it in .env or in your deployment secrets.");
+}
 
 export async function registerRoutes(
   httpServer: Server,
