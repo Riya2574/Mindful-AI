@@ -11,6 +11,8 @@ import Dashboard from "@/pages/Dashboard";
 import ChatPage from "@/pages/Chat";
 import MoodPage from "@/pages/Mood";
 import SettingsPage from "@/pages/Settings";
+import GamesPage from "@/pages/Games";
+import YogaPage from "@/pages/Yoga";
 
 function ProtectedRoute({ component: Component }: { component: React.ComponentType<any> }) {
   const { user, loading } = useAuth();
@@ -46,6 +48,12 @@ function Router() {
       </Route>
       <Route path="/settings">
         {() => <ProtectedRoute component={SettingsPage} />}
+      </Route>
+      <Route path="/games">
+        {() => <ProtectedRoute component={GamesPage} />}
+      </Route>
+      <Route path="/yoga">
+        {() => <ProtectedRoute component={YogaPage} />}
       </Route>
       <Route component={NotFound} />
     </Switch>

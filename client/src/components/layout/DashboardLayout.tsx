@@ -9,7 +9,9 @@ import {
   Menu, 
   X, 
   User,
-  Brain
+  Brain,
+  Gamepad2,
+  Leaf
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -29,6 +31,8 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
     { icon: LayoutDashboard, label: "Overview", path: "/dashboard" },
     { icon: MessageSquare, label: "AI Chat", path: "/chat" },
     { icon: LineChart, label: "Mood Tracker", path: "/mood" },
+    { icon: Gamepad2, label: "Games", path: "/games" },
+    { icon: Leaf, label: "Yoga", path: "/yoga" },
     { icon: Settings, label: "Settings", path: "/settings" },
   ];
 
