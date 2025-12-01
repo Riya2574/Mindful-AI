@@ -1,8 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import heroBg from "@assets/generated_images/abstract_calming_hero_background_with_soft_3d_shapes.png";
+import { useLocation } from "wouter";
 
 export function Hero() {
+  const [, setLocation] = useLocation();
+  
   return (
     <section className="relative min-h-screen pt-20 flex items-center overflow-hidden">
       {/* Background Image with Overlay */}
@@ -35,10 +38,10 @@ export function Hero() {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4">
-            <Button size="lg" className="rounded-full px-8 h-12 text-base shadow-lg shadow-primary/20 hover:shadow-primary/30 transition-all">
+            <Button size="lg" className="rounded-full px-8 h-12 text-base shadow-lg shadow-primary/20 hover:shadow-primary/30 transition-all" onClick={() => setLocation('/auth')}>
               Start Chatting Now
             </Button>
-            <Button size="lg" variant="outline" className="rounded-full px-8 h-12 text-base bg-white/50 backdrop-blur-sm border-white/40 hover:bg-white/80">
+            <Button size="lg" variant="outline" className="rounded-full px-8 h-12 text-base bg-white/50 backdrop-blur-sm border-white/40 hover:bg-white/80" onClick={() => window.location.hash = 'features'}>
               View Features
             </Button>
           </div>
@@ -55,8 +58,7 @@ export function Hero() {
           </div>
         </motion.div>
 
-        {/* Abstract visual representation could go here if we didn't have a full BG, 
-            but with the full BG, we keep this side open or use a floating card */}
+        {/* Abstract visual representation */}
         <motion.div
            initial={{ opacity: 0, scale: 0.9 }}
            animate={{ opacity: 1, scale: 1 }}

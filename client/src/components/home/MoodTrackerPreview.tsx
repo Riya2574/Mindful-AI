@@ -2,6 +2,7 @@ import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "rec
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import { useLocation } from "wouter";
 
 const data = [
   { day: "Mon", mood: 6 },
@@ -14,6 +15,8 @@ const data = [
 ];
 
 export function MoodTrackerPreview() {
+  const [, setLocation] = useLocation();
+
   return (
     <section className="py-24 bg-secondary/30">
       <div className="container mx-auto px-4">
@@ -93,7 +96,7 @@ export function MoodTrackerPreview() {
                 </li>
               ))}
             </ul>
-            <Button className="rounded-full px-8 h-12 group">
+            <Button className="rounded-full px-8 h-12 group" onClick={() => setLocation('/auth')}>
               Start Tracking <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
             </Button>
           </div>
