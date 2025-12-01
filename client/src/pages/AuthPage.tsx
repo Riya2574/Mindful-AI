@@ -4,7 +4,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Label } from "@/components/ui/label";
 import { ArrowLeft, Mail, Lock, User, ArrowRight } from "lucide-react";
-import { Link, useLocation } from "wouter";
+import { useLocation } from "wouter";
 import { useAuth } from "@/lib/auth";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
@@ -65,11 +65,13 @@ export default function AuthPage() {
       <div className="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="w-full max-w-md z-10">
-        <Link href="/">
-          <Button variant="ghost" className="mb-8 -ml-4 text-muted-foreground hover:text-foreground">
-            <ArrowLeft className="w-4 h-4 mr-2" /> Back to Home
-          </Button>
-        </Link>
+        <Button 
+          variant="ghost" 
+          className="mb-8 -ml-4 text-muted-foreground hover:text-foreground"
+          onClick={() => setLocation("/")}
+        >
+          <ArrowLeft className="w-4 h-4 mr-2" /> Back to Home
+        </Button>
 
         <div className="text-center mb-8">
           <h1 className="text-3xl font-heading font-bold text-foreground mb-2">Welcome to MindfulAI</h1>

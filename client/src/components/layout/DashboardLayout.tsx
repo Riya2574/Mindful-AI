@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useLocation, Link } from "wouter";
+import { useLocation } from "wouter";
 import { 
   LayoutDashboard, 
   MessageSquare, 
@@ -13,10 +13,17 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { useAuth } from "@/lib/auth";
 
 export function DashboardLayout({ children }: { children: React.ReactNode }) {
-  const [location] = useLocation();
+  const [location, setLocation] = useLocation();
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const { logout } = useAuth();
+
+  const handleLogout = async () => {
+    await logout();
+    setLocation("/");
+  };
 
   const navItems = [
     { icon: LayoutDashboard, label: "Overview", path: "/dashboard" },
@@ -38,15 +45,15 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
 
         <div className="flex-1 py-6 px-4 space-y-2">
           {navItems.map((item) => (
-            <Link key={item.path} href={item.path}>
-              <Button 
-                variant={location === item.path ? "secondary" : "ghost"} 
-                className={`w-full justify-start gap-3 ${location === item.path ? 'font-semibold' : 'text-muted-foreground'}`}
-              >
-                <item.icon className="w-5 h-5" />
-                {item.label}
-              </Button>
-            </Link>
+            <Button 
+              key={item.path}
+              variant={location === item.path ? "secondary" : "ghost"} 
+              className={`w-full justify-start gap-3 ${location === item.path ? 'font-semibold' : 'text-muted-foreground'}`}
+              onClick={() => setLocation(item.path)}
+            >
+              <item.icon className="w-5 h-5" />
+              {item.label}
+            </Button>
           ))}
         </div>
 
@@ -61,12 +68,14 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
               <p className="text-xs text-muted-foreground truncate">user@example.com</p>
             </div>
           </div>
-          <Link href="/">
-            <Button variant="outline" className="w-full justify-start gap-3 text-destructive hover:text-destructive hover:bg-destructive/10 border-destructive/20">
-              <LogOut className="w-4 h-4" />
-              Sign Out
-            </Button>
-          </Link>
+          <Button 
+            variant="outline" 
+            className="w-full justify-start gap-3 text-destructive hover:text-destructive hover:bg-destructive/10 border-destructive/20"
+            onClick={handleLogout}
+          >
+            <LogOut className="w-4 h-4" />
+            Sign Out
+          </Button>
         </div>
       </aside>
 
@@ -85,23 +94,24 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
         </div>
         <div className="p-4 space-y-2">
           {navItems.map((item) => (
-            <Link key={item.path} href={item.path}>
-              <Button 
-                variant={location === item.path ? "secondary" : "ghost"} 
-                className="w-full justify-start gap-3"
-                onClick={() => setIsMobileOpen(false)}
-              >
-                <item.icon className="w-5 h-5" />
-                {item.label}
-              </Button>
-            </Link>
-          ))}
-          <Link href="/">
-             <Button variant="outline" className="w-full justify-start gap-3 mt-8 text-destructive border-destructive/20">
-              <LogOut className="w-4 h-4" />
-              Sign Out
+            <Button 
+              key={item.path}
+              variant={location === item.path ? "secondary" : "ghost"} 
+              className="w-full justify-start gap-3"
+              onClick={() => { setIsMobileOpen(false); setLocation(item.path); }}
+            >
+              <item.icon className="w-5 h-5" />
+              {item.label}
             </Button>
-          </Link>
+          ))}
+          <Button 
+            variant="outline" 
+            className="w-full justify-start gap-3 mt-8 text-destructive border-destructive/20"
+            onClick={() => { setIsMobileOpen(false); handleLogout(); }}
+          >
+            <LogOut className="w-4 h-4" />
+            Sign Out
+          </Button>
         </div>
       </div>
 

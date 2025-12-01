@@ -4,8 +4,10 @@ import { FeatureSection } from "@/components/home/FeatureSection";
 import { MoodTrackerPreview } from "@/components/home/MoodTrackerPreview";
 import { CrisisBanner } from "@/components/home/CrisisBanner";
 import { Button } from "@/components/ui/button";
+import { useLocation } from "wouter";
 
 export default function Home() {
+  const [, setLocation] = useLocation();
   return (
     <div className="min-h-screen bg-background font-sans">
       <Navbar />
@@ -23,7 +25,7 @@ export default function Home() {
               Your journey to better mental health starts with a single conversation.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <Button size="lg" className="rounded-full px-8 text-lg h-14">
+              <Button size="lg" className="rounded-full px-8 text-lg h-14" onClick={() => setLocation("/auth")}>
                 Get Started for Free
               </Button>
             </div>

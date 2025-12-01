@@ -10,6 +10,7 @@ import AuthPage from "@/pages/AuthPage";
 import Dashboard from "@/pages/Dashboard";
 import ChatPage from "@/pages/Chat";
 import MoodPage from "@/pages/Mood";
+import SettingsPage from "@/pages/Settings";
 
 function ProtectedRoute({ component: Component }: { component: React.ComponentType<any> }) {
   const { user, loading } = useAuth();
@@ -42,6 +43,9 @@ function Router() {
       </Route>
       <Route path="/mood">
         {() => <ProtectedRoute component={MoodPage} />}
+      </Route>
+      <Route path="/settings">
+        {() => <ProtectedRoute component={SettingsPage} />}
       </Route>
       <Route component={NotFound} />
     </Switch>
