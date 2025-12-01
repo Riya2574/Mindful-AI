@@ -35,7 +35,21 @@ MindfulAI is a modern, full-stack mental health support application featuring AI
 - Navigation to all features
 - Beautiful glassmorphism design
 
-### 5. Settings Page
+### 5. Mental Wellness Games
+- Breathing Exercise (4-7-8 technique, 5 min)
+- Mindfulness Game (hidden object search, 10 min)
+- Gratitude Jar (write things you're grateful for, 5 min)
+- Energy Boost (quick energizing exercises, 3 min)
+- Progress tracking with completion badges
+
+### 6. Yoga Routines
+- **Morning Energizer** (beginner, 15 min) - Sun salutations & warrior poses
+- **Evening Wind Down** (beginner, 20 min) - Relaxing stretches & restorative poses
+- **Stress Relief Flow** (intermediate, 25 min) - Tension release & gentle movements
+- **Strength & Balance** (intermediate, 30 min) - Advanced poses for strength building
+- Each routine includes pose sequence, difficulty level, and health benefits
+
+### 7. Settings Page
 - Notification preferences
 - Privacy and security settings
 - Account management
@@ -88,6 +102,8 @@ MindfulAI is a modern, full-stack mental health support application featuring AI
 │   │   │   ├── Dashboard.tsx      # User dashboard
 │   │   │   ├── Chat.tsx           # AI chat interface
 │   │   │   ├── Mood.tsx           # Mood tracking
+│   │   │   ├── Games.tsx          # Mental wellness games
+│   │   │   ├── Yoga.tsx           # Yoga routines
 │   │   │   ├── Settings.tsx       # Settings page
 │   │   │   └── not-found.tsx      # 404 page
 │   │   ├── components/
@@ -149,11 +165,27 @@ MindfulAI is a modern, full-stack mental health support application featuring AI
 2. **API Integration**: Connected Chat and Mood pages to real backend endpoints
 3. **Auth Flow**: Implemented proper authentication redirect logic
 
+### New Features Added
+1. **Games Section** - 4 interactive mental health games
+   - Breathing Exercise with 4-7-8 technique
+   - Mindfulness Game with hidden object hunt
+   - Gratitude Jar for positive reflections
+   - Energy Boost with quick exercises
+2. **Yoga Section** - 4 guided yoga routines
+   - Morning Energizer for energy & focus
+   - Evening Wind Down for relaxation & sleep
+   - Stress Relief Flow for anxiety management
+   - Strength & Balance for confidence building
+3. **Images on Home Page**
+   - Crisis Prevention visualization added
+   - Personalized Plans visualization added
+
 ### Improvements
 1. Added Settings page with preferences and account management
 2. Fixed navigation throughout app to use proper routing
-3. Enhanced error handling with toast notifications
-4. Added loading states for async operations
+3. Added Games and Yoga menu items to dashboard sidebar
+4. Enhanced error handling with toast notifications
+5. Added loading states for async operations
 
 ## User Preferences & Design Decisions
 
