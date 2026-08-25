@@ -40,6 +40,4 @@ npm run dev
 - Drizzle ORM + Postgres
 - Google Gemini for AI chat
 
-## Notes
-- Make sure to store API keys and other secrets in `.env` (and in GitHub secrets for deployment). Do not commit `.env`.
-- Replace `@mindfulai` twitter handle with appropriate handle if applicable.
+
